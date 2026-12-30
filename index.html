@@ -1,13 +1,30 @@
 <!doctype html><html lang="es" class="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAAV · Fuerza Aérea Argentina Virtual</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,700&family=Saira+Condensed:ital,wght@1,600;1,700;1,800&family=Rajdhani:wght@500;700&display=swap">
 <meta name="description" content="Fuerza Aérea Argentina Virtual (FAAV): simulación aeronáutica, vuelos en formación, escenarios y formulario de ingreso.">
 <link rel="stylesheet" href="css/estilos.css">
+<style>.banner-vivo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;padding:16px 20px;border-radius:12px;background:#0c2344;border:2px solid #74acdf;color:#fff!important;text-align:center;font:italic 700 1.35rem/1.2 "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}.banner-vivo:hover{background:#17365f}.banner-vivo span{width:12px;height:12px;flex:none;border-radius:50%;background:#4ade80}</style>
+<style>.fotos{margin-bottom:24px}.fotos .marco{position:relative}.fotos .tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:12px}.fotos .tira::-webkit-scrollbar{display:none}.fotos .tira img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:12px}.fotos button{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#0c2344cc;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}.fotos button[data-d="-1"]{left:8px}.fotos button[data-d="1"]{right:8px}</style>
 </head>
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p><button type="button">Ingresar</button></div>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
 <header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav></header>
 <div class="top"><img src="img/cac11a5d.png" alt="FAAV · Fuerza Aérea Argentina Virtual"></div>
-<main><section id="inicio"><div class="hero"><p class="lema">“Un grupo que crea y fortalece lazos de amistad a través de la simulación aeronáutica.”</p><a class="btn" href="#ingreso">Sumate a la FAAV</a></div>
+<main><section id="inicio"><a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
+<div class="fotos"><h2>Fotos</h2><div class="marco"><button type="button" aria-label="Foto anterior" data-d="-1">‹</button><div class="tira" tabindex="0">
+<img src="img/fotos/foto01.jpg" alt="Foto 1 de la FAAV" loading="lazy">
+<img src="img/fotos/foto02.jpg" alt="Foto 2 de la FAAV" loading="lazy">
+<img src="img/fotos/foto03.jpg" alt="Foto 3 de la FAAV" loading="lazy">
+<img src="img/fotos/foto04.jpg" alt="Foto 4 de la FAAV" loading="lazy">
+<img src="img/fotos/foto05.jpg" alt="Foto 5 de la FAAV" loading="lazy">
+<img src="img/fotos/foto06.jpg" alt="Foto 6 de la FAAV" loading="lazy">
+<img src="img/fotos/foto07.jpg" alt="Foto 7 de la FAAV" loading="lazy">
+<img src="img/fotos/foto08.jpg" alt="Foto 8 de la FAAV" loading="lazy">
+<img src="img/fotos/foto09.jpg" alt="Foto 9 de la FAAV" loading="lazy">
+<img src="img/fotos/foto10.jpg" alt="Foto 10 de la FAAV" loading="lazy">
+<img src="img/fotos/foto11.jpg" alt="Foto 11 de la FAAV" loading="lazy">
+<img src="img/fotos/foto12.jpg" alt="Foto 12 de la FAAV" loading="lazy">
+</div><button type="button" aria-label="Foto siguiente" data-d="1">›</button></div></div>
+<script>document.querySelectorAll(".fotos button").forEach(function(b){b.onclick=function(){var t=document.querySelector(".fotos .tira");t.scrollBy({left:b.dataset.d*t.clientWidth,behavior:"smooth"})}})</script><div class="hero"><p class="lema">“Un grupo que crea y fortalece lazos de amistad a través de la simulación aeronáutica.”</p><a class="btn" href="#ingreso">Sumate a la FAAV</a></div>
 <div class="g"><article><img alt="Sala de pilotos" src="img/695b23e2.jpg"><div><h3>Sala de pilotos</h3>
 <p>Listado de pilotos FAAV.</p><a href="#pilotos">Ver más →</a></div></article>
 <article><img alt="Inscripción" src="img/507ac81c.jpg"><div><h3>Inscripción</h3>
