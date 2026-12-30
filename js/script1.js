@@ -1,0 +1,1 @@
+function r(){var h=location.hash.slice(1);if(!document.getElementById(h))h="inicio";document.querySelectorAll("section").forEach(function(e){e.hidden=e.id!==h});document.querySelectorAll("nav a").forEach(function(a){a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});scrollTo(0,0)}onhashchange=r;r()
