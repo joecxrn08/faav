@@ -3,13 +3,15 @@
 <link rel="stylesheet" href="css/estilos.css">
 <style>.banner-vivo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;padding:16px 20px;border-radius:12px;background:#0c2344;border:2px solid #74acdf;color:#fff!important;text-align:center;font:italic 700 1.35rem/1.2 "Saira Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}.banner-vivo:hover{background:#17365f}.banner-vivo span{width:12px;height:12px;flex:none;border-radius:50%;background:#4ade80}</style>
 <style>.fotos{margin-bottom:24px}.fotos .marco{position:relative}.fotos .tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:12px}.fotos .tira::-webkit-scrollbar{display:none}.fotos .tira img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;border-radius:12px}.fotos button{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#0c2344cc;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}.fotos button[data-d="-1"]{left:8px}.fotos button[data-d="1"]{right:8px}</style>
+<style>.banner-vivo{width:100%;margin:0;border-radius:0;border-width:2px 0}body:has(#inicio[hidden]) .banner-vivo{display:none}</style>
 </head>
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p><button type="button">Ingresar</button></div>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
 <header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav></header>
 <div class="top"><img src="img/cac11a5d.png" alt="FAAV · Fuerza Aérea Argentina Virtual"></div>
-<main><section id="inicio"><a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
+<a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
+<main><section id="inicio">
 <div class="fotos"><h2>Fotos</h2><div class="marco"><button type="button" aria-label="Foto anterior" data-d="-1">‹</button><div class="tira" tabindex="0">
 <img src="img/fotos/foto01.jpg" alt="Foto 1 de la FAAV" loading="lazy">
 <img src="img/fotos/foto02.jpg" alt="Foto 2 de la FAAV" loading="lazy">
