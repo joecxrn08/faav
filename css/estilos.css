@@ -286,3 +286,28 @@ header nav{overscroll-behavior-x:contain}
 #ficha{background:#0b1220;color:#e8edf6;border-radius:14px;padding:16px;margin-bottom:24px;scroll-margin-top:80px}
 #ficha a{color:#8fd0ff;text-decoration:underline}
 #ficha h3{margin:12px 0 4px}
+html body h1,
+html body h2,
+html body h3,
+html body .lema,
+html body .btn,
+html body header nav a,
+html body .banner-vivo,
+html body .banner-vivo *,
+html body #intro p,
+html body #intro button,
+html body #intro .idiomas button{
+  font-family:"Saira Condensed","Arial Narrow",sans-serif!important;
+  font-style:italic!important;
+  font-weight:800!important;
+}
+
+html body h2,
+html body h3,
+html body .lema,
+html body .btn,
+html body .banner-vivo,
+html body #intro button{
+  text-transform:uppercase!important;
+  letter-spacing:.04em;
+}
