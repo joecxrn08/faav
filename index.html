@@ -285,4 +285,47 @@ html body a.banner-vivo{box-sizing:border-box;height:calc(clamp(.8rem,4.2vw,1.35
 @media(max-width:699px){html body h2.trayectoria{white-space:nowrap;font-size:clamp(1rem,6vw,2.4rem)!important}}
 html body a.btn[href="https://ais.anac.gob.ar/aip"]{padding-top:6px;padding-bottom:6px;min-height:0;height:auto;line-height:1.15!important}
 </style>
+<style>
+html body header{display:flex!important;align-items:center;gap:12px;padding:8px 10px;background:#0c2344;border-bottom:2px solid #74acdf}
+html body header>.lg{flex:none;margin:0;position:static;transition:transform .35s}
+html body header>.lg:hover{transform:rotate(-8deg) scale(1.08)}
+html body header>.sep{flex:none;width:2px;height:30px;border-radius:2px;background:linear-gradient(#74acdf 33%,#fff 33% 66%,#74acdf 66%)}
+html body header nav.cinta{display:flex!important;flex:1;min-width:0;width:auto;margin:0;padding:6px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 32px),transparent)}
+html body header nav.cinta::-webkit-scrollbar{display:none}
+html body header nav.cinta a{flex:none;margin:0 3px;padding:7px 16px;border-radius:999px;border:1px solid transparent;color:#fff!important;background:transparent;text-decoration:none;white-space:nowrap;font-size:1.05rem;line-height:1.2;transition:background-color .45s,color .45s,box-shadow .45s,transform .45s,border-color .45s}
+html body header nav.cinta a:hover{border-color:#74acdf}
+html body header nav.cinta a.activa{background:#74acdf;color:#0c2344!important;box-shadow:0 0 12px #74acdfaa;transform:scale(1.07)}
+</style>
+<script>(function(){
+var h=document.querySelector("header"),viejo=h&&h.querySelector("nav");if(!viejo)return;
+var base=[].slice.call(viejo.querySelector(".set").querySelectorAll("a")),nav=document.createElement("nav"),copias=[],W=0,pos=0,dedo=false,mouse=false,espera=0,antes=0;
+var sep=document.createElement("span");sep.className="sep";h.insertBefore(sep,viejo);
+nav.className="cinta";base.forEach(function(a){nav.appendChild(a)});h.replaceChild(nav,viejo);
+function armar(){
+copias.forEach(function(c){c.remove()});copias=[];
+var ancho=base[base.length-1].offsetLeft+base[base.length-1].offsetWidth-base[0].offsetLeft+6;
+var n=Math.ceil(nav.clientWidth/ancho)+3;
+for(var k=1;k<n;k++)base.forEach(function(a){var c=a.cloneNode(true);c.tabIndex=-1;nav.appendChild(c);copias.push(c)});
+W=copias[0].offsetLeft-base[0].offsetLeft;pos=nav.scrollLeft=W;marcar()}
+function marcar(){var s=location.hash||"#inicio";if(!base.some(function(a){return a.getAttribute("href")===s}))return;
+base.concat(copias).forEach(function(a){var on=a.getAttribute("href")===s;a.classList.toggle("activa",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function centrar(){var s=location.hash||"#inicio",medio=nav.scrollLeft+nav.clientWidth/2,mejor=null;
+[].forEach.call(nav.children,function(a){if(a.getAttribute("href")!==s)return;var d=a.offsetLeft-nav.offsetLeft+a.offsetWidth/2-medio;if(mejor===null||Math.abs(d)<Math.abs(mejor))mejor=d});
+if(mejor!==null){espera=Date.now()+3000;nav.scrollBy({left:mejor,behavior:"smooth"})}}
+function soltar(){dedo=false;espera=Date.now()+1500}
+nav.addEventListener("touchstart",function(){dedo=true},{passive:true});
+nav.addEventListener("touchend",soltar,{passive:true});nav.addEventListener("touchcancel",soltar,{passive:true});
+nav.addEventListener("mouseenter",function(){mouse=matchMedia("(hover:hover)").matches});
+nav.addEventListener("mouseleave",function(){mouse=false});
+nav.addEventListener("wheel",function(){espera=Date.now()+1500},{passive:true});
+nav.addEventListener("scroll",function(){if(!W)return;var x=nav.scrollLeft;if(x<W*.5)pos=nav.scrollLeft=x+W;else if(x>nav.scrollWidth-nav.clientWidth-W*.5)pos=nav.scrollLeft=x-W},{passive:true});
+function paso(t){var dt=Math.min(t-antes,50);antes=t;
+if(dedo||mouse||Date.now()<espera||nav.contains(document.activeElement)&&document.activeElement.matches(":focus-visible"))pos=nav.scrollLeft;
+else{pos+=dt*.035;if(pos>=2*W)pos-=W;nav.scrollLeft=pos}
+requestAnimationFrame(paso)}
+addEventListener("hashchange",function(){marcar();centrar()});
+var ancho0=innerWidth;addEventListener("resize",function(){if(innerWidth!==ancho0){ancho0=innerWidth;armar()}});
+new MutationObserver(function(){copias.forEach(function(c,i){var t=base[i%base.length].textContent;if(c.textContent!==t)c.textContent=t});}).observe(nav,{subtree:true,childList:true,characterData:true});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){armar();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(paso)});
+})()</script>
 </body></html>
