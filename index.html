@@ -20,6 +20,7 @@
 <h2 class="saludo">Bienvenidos</h2>
 <main><section id="inicio">
 <div class="quienes"><h2>¿Quiénes somos?</h2><p>Somos un grupo dedicado a la simulación aérea virtual, basado en el simulador de vuelo de Microsoft© Flight Simulator© y Lockheed Martin's Prepar3D®, y con especial interés en las aeronaves de combate de Argentina, que a lo largo de la historia han formado a nuestros pilotos y servido a la Nación. Dejamos en claro que es un sitio de entretenimiento que recrea, con respeto y admiración, la mayor parte de las actividades que lleva a cabo la Fuerza Aérea de Argentina; pero que al ser un lugar de esparcimiento no pretende establecer obligaciones a sus integrantes más allá del entretenimiento. Estas actividades se llevan a cabo en un ambiente de respeto y camaradería, en el cual la amistad y el compañerismo prima sobre la jerarquía.</p></div>
+<div class="linea-bandera" aria-hidden="true"></div>
 <div class="fotos"><h2>FAAV en acción</h2><div class="marco"><button type="button" aria-label="Foto anterior" data-d="-1">‹</button><div class="tira" tabindex="0">
 <img draggable="false" src="img/fotos/foto01.jpg" alt="Foto 1 de la FAAV" loading="lazy">
 <img draggable="false" src="img/fotos/foto02.jpg" alt="Foto 2 de la FAAV" loading="lazy">
@@ -43,7 +44,9 @@ c.addEventListener("click",function(){ultimo=Date.now()});
 c.addEventListener("touchstart",function(e){x=e.touches[0].clientX;ultimo=Date.now()},{passive:true});
 c.addEventListener("touchend",function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;ultimo=Date.now();if(Math.abs(d)>40)ir(actual+(d<0?1:-1))},{passive:true});
 c.addEventListener("touchcancel",function(){x=null},{passive:true});
-setInterval(function(){if(x!==null||document.hidden||Date.now()-ultimo<6000)return;ir(actual+1)},4000);ir(0)})()</script><h2 style="display:block;text-align:center;margin:24px auto;width:100%">Más de 20 años de trayectoria</h2><div class="hero"><p class="lema">“Un grupo que crea y fortalece lazos de amistad a través de la simulación aeronáutica.”</p><a class="btn" href="#ingreso">Sumate a la FAAV</a></div>
+setInterval(function(){if(x!==null||document.hidden||Date.now()-ultimo<6000)return;ir(actual+1)},4000);ir(0)})()</script><div class="linea-bandera" aria-hidden="true"></div>
+<h2 class="trayectoria" style="display:block;text-align:center;margin:24px auto;width:100%">Más de 20 años de trayectoria</h2><div class="hero"><p class="lema">“Un grupo que crea y fortalece lazos de amistad a través de la simulación aeronáutica.”</p><a class="btn" href="#ingreso">Sumate a la FAAV</a></div>
+<div class="linea-bandera" aria-hidden="true"></div>
 <div class="g"><article><img alt="Sala de pilotos" src="img/695b23e2.jpg"><div><h3>Sala de pilotos</h3>
 <p>Listado de pilotos FAAV.</p><a href="#pilotos">Ver más →</a></div></article>
 <article><img alt="Inscripción" src="img/507ac81c.jpg"><div><h3>Inscripción</h3>
@@ -276,4 +279,10 @@ html body #intro .idiomas button{font-size:1.3rem!important;width:130px;padding:
 @media(min-width:900px){html body .hero p.lema{font-size:1.25rem!important;max-width:22em}html body #intro p{font-size:1.6rem!important}}
 </style>
 <style>html body a.btn[href="https://ais.anac.gob.ar/aip"]{display:block;width:100%;max-width:520px;margin:16px auto;padding:20px 24px;font-size:2rem!important;text-align:center;box-sizing:border-box}</style>
-<style>html,body{overflow-x:clip;max-width:100%}.banner-vivo{white-space:normal!important;box-sizing:border-box;max-width:100%;text-align:center}</style><style>.banner-vivo span{background:#b91c1c;animation:none;box-shadow:none}.banner-vivo.hay-pilotos span{background:#4ade80;animation:titilar 2.5s ease-in-out infinite}@keyframes titilar{0%,100%{opacity:1;box-shadow:0 0 10px 4px #4ade80}50%{opacity:.25;box-shadow:0 0 0 0 #4ade80}}</style><script>(function(){var e=document.getElementById("estado"),b=document.querySelector(".banner-vivo");if(!e||!b)return;function luz(){b.classList.toggle("hay-pilotos",/[1-9]\d* (en vuelo|in flight)/.test(e.textContent))}new MutationObserver(luz).observe(e,{childList:true,characterData:true,subtree:true});luz()})()</script></body></html>
+<style>html,body{overflow-x:clip;max-width:100%}.banner-vivo{white-space:normal!important;box-sizing:border-box;max-width:100%;text-align:center}</style><style>.banner-vivo span{background:#b91c1c;animation:none;box-shadow:none}.banner-vivo.hay-pilotos span{background:#4ade80;animation:titilar 2.5s ease-in-out infinite}@keyframes titilar{0%,100%{opacity:1;box-shadow:0 0 10px 4px #4ade80}50%{opacity:.25;box-shadow:0 0 0 0 #4ade80}}</style><script>(function(){var e=document.getElementById("estado"),b=document.querySelector(".banner-vivo");if(!e||!b)return;function luz(){b.classList.toggle("hay-pilotos",/[1-9]\d* (en vuelo|in flight)/.test(e.textContent))}new MutationObserver(luz).observe(e,{childList:true,characterData:true,subtree:true});luz()})()</script><style>
+html body .linea-bandera{display:block;width:100%;height:6px;margin:28px 0;background:linear-gradient(#74acdf 33.33%,#fff 33.33% 66.66%,#74acdf 66.66%)}
+html body a.banner-vivo{box-sizing:border-box;height:calc(clamp(.8rem,4.2vw,1.35rem)*1.2 + 32px);padding-top:0;padding-bottom:0;font-size:clamp(1rem,6vw,1.75rem)!important;line-height:1!important}
+@media(max-width:699px){html body h2.trayectoria{white-space:nowrap;font-size:clamp(1rem,6vw,2.4rem)!important}}
+html body a.btn[href="https://ais.anac.gob.ar/aip"]{padding-top:6px;padding-bottom:6px;min-height:0;height:auto;line-height:1.15!important}
+</style>
+</body></html>
