@@ -58,9 +58,7 @@ setInterval(function(){if(x!==null||document.hidden||Date.now()-ultimo<6000)retu
 <article><img alt="Material aéreo" src="img/4cb538d6.jpg"><div><h3>Material aéreo</h3>
 <p>Modelos freeware y texturas para payware, para la instrucción y la brigada destino. Solo miembros.</p></div></article>
 <article><img alt="Escenarios" src="img/dc987c8e.jpg"><div><h3>Escenarios</h3>
-<p>Brigadas Aéreas y escenarios de formación y operación.</p><a href="#escenarios">Ver más →</a></div></article>
-<article><img alt="Vínculos útiles" src="img/7deac545.jpg"><div><h3>Vínculos útiles</h3>
-<p>Fuerzas y aerolíneas virtuales amigas y recursos.</p><a href="#vinculos">Ver más →</a></div></article></div></section>
+<p>Brigadas Aéreas y escenarios de formación y operación.</p><a href="#escenarios">Ver más →</a></div></article></div></section>
 <section id="institucion"><h2><span class="esc" aria-hidden="true"></span>Reseña</h2>
 <h3>Un poco de historia</h3>
 <p>La Fuerza Aérea Argentina Virtual (FAAV) surge allá por los inicios del 2005 como una alternativa al "vuelo en solitario" que comunmente realizan los pilotos(v) en las aerolíneas(v) para las cuales vuelan; es decir, un piloto(v) planifica su vuelo con un avion de línea, ya sea cargo o pax, de un punto a otro.</p>
@@ -299,38 +297,35 @@ html body header nav.cinta a.activa{background:#0c2344;color:#fff;border-bottom-
 </style>
 <script>(function(){
 var h=document.querySelector("header"),viejo=h&&h.querySelector("nav");if(!viejo)return;
-var base=[].slice.call(viejo.querySelector(".set").querySelectorAll("a")),nav=document.createElement("nav"),copias=[],W=0,pos=0,dedo=false,mouse=false,espera=0,antes=0,fija=!!location.hash;
+var base=[].slice.call(viejo.querySelector(".set").querySelectorAll("a")),nav=document.createElement("nav"),resto=document.createElement("span"),dedo=false,mouse=false,espera=0,antes=0,dir=1,pos=0,fija=!!location.hash,quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var sep=document.createElement("span");sep.className="sep";h.insertBefore(sep,viejo);
 nav.className="cinta";base.forEach(function(a){nav.appendChild(a)});h.replaceChild(nav,viejo);
-function armar(){
-copias.forEach(function(c){c.remove()});copias=[];base.forEach(function(a){a.style.margin=""});
-nav.classList.toggle("quieta",fija);if(fija){W=0;marcar();centrar();return}
-var ancho=base[base.length-1].offsetLeft+base[base.length-1].offsetWidth-base[0].offsetLeft+6;
-var n=Math.ceil(nav.clientWidth/ancho)+3;
-for(var k=1;k<n;k++)base.forEach(function(a){var c=a.cloneNode(true);c.tabIndex=-1;nav.appendChild(c);copias.push(c)});
-W=copias[0].offsetLeft-base[0].offsetLeft;pos=nav.scrollLeft=W;marcar()}
-function marcar(){var s=location.hash||"#inicio";if(!base.some(function(a){return a.getAttribute("href")===s}))return;
-base.concat(copias).forEach(function(a){var on=a.getAttribute("href")===s;a.classList.toggle("activa",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
-function centrar(){var s=location.hash||"#inicio",medio=nav.scrollLeft+nav.clientWidth/2,mejor=null;
-[].forEach.call(nav.children,function(a){if(a.getAttribute("href")!==s)return;var d=a.offsetLeft-nav.offsetLeft+a.offsetWidth/2-medio;if(mejor===null||Math.abs(d)<Math.abs(mejor))mejor=d});
-if(mejor!==null){espera=Date.now()+3000;nav.scrollBy({left:mejor,behavior:"smooth"})}}
-function soltar(){dedo=false;espera=Date.now()+1500}
+resto.style.cssText="flex:none;height:1px";resto.setAttribute("aria-hidden","true");
+function actual(){var s=location.hash||"#inicio";return base.filter(function(a){return a.getAttribute("href")===s})[0]}
+function desvanecer(){var fijo=nav.classList.contains("quieta");base.forEach(function(a){var o=fijo?1:Math.max(0,Math.min(1,1-(nav.scrollLeft-a.offsetLeft)/(a.offsetWidth*.4)));a.style.opacity=o;a.style.pointerEvents=o<.15?"none":""})}
+function marcar(){var s=actual();if(!s)return;base.forEach(function(a){var on=a===s;a.classList.toggle("activa",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function alLado(suave){var a=actual();if(!a||nav.classList.contains("quieta"))return;nav.scrollTo({left:a.offsetLeft-9,behavior:suave&&!quieto?"smooth":"auto"})}
+function armar(){resto.remove();nav.classList.remove("quieta");
+if(nav.scrollWidth<=nav.clientWidth+1){nav.classList.add("quieta");nav.scrollLeft=0}
+else if(fija){var u=base[base.length-1];resto.style.width=Math.max(0,nav.clientWidth-u.offsetWidth-18)+"px";nav.appendChild(resto);alLado(false)}
+pos=nav.scrollLeft;marcar();desvanecer()}
+function elegir(){fija=true;armar();alLado(true)}
+function soltar(){dedo=false;espera=Date.now()+2000}
 nav.addEventListener("touchstart",function(){dedo=true},{passive:true});
 nav.addEventListener("touchend",soltar,{passive:true});nav.addEventListener("touchcancel",soltar,{passive:true});
 nav.addEventListener("mouseenter",function(){mouse=matchMedia("(hover:hover)").matches});
 nav.addEventListener("mouseleave",function(){mouse=false});
-nav.addEventListener("wheel",function(){espera=Date.now()+1500},{passive:true});
-nav.addEventListener("scroll",function(){if(!W)return;var x=nav.scrollLeft;if(x<W*.5)pos=nav.scrollLeft=x+W;else if(x>nav.scrollWidth-nav.clientWidth-W*.5)pos=nav.scrollLeft=x-W},{passive:true});
-function paso(t){if(fija)return;var dt=Math.min(t-antes,50);antes=t;
-if(dedo||mouse||Date.now()<espera||nav.contains(document.activeElement)&&document.activeElement.matches(":focus-visible"))pos=nav.scrollLeft;
-else{pos+=dt*.035;if(pos>=2*W)pos-=W;nav.scrollLeft=pos}
+nav.addEventListener("wheel",function(){espera=Date.now()+2000},{passive:true});
+nav.addEventListener("scroll",desvanecer,{passive:true});
+function paso(t){if(fija||quieto)return;var dt=Math.min(t-antes,50),max=nav.scrollWidth-nav.clientWidth;antes=t;
+if(max<2||dedo||mouse||Date.now()<espera)pos=nav.scrollLeft;
+else{pos+=dir*dt*.035;if(pos>=max){pos=max;dir=-1;espera=Date.now()+1200}else if(pos<=0){pos=0;dir=1;espera=Date.now()+1200}nav.scrollLeft=pos}
 requestAnimationFrame(paso)}
-function fijar(){if(!fija){fija=true;armar()}}
-nav.addEventListener("click",function(e){if(e.target.closest("a")){fijar();marcar();centrar()}});
-addEventListener("hashchange",function(){fijar();marcar();centrar()});
+nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;if(a.getAttribute("href")===(location.hash||"#inicio"))elegir()});
+addEventListener("hashchange",elegir);
 var ancho0=innerWidth;addEventListener("resize",function(){if(innerWidth!==ancho0){ancho0=innerWidth;armar()}});
-new MutationObserver(function(){copias.forEach(function(c,i){var t=base[i%base.length].textContent;if(c.textContent!==t)c.textContent=t});}).observe(nav,{subtree:true,childList:true,characterData:true});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){armar();if(!fija&&!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(paso)});
+var ob=new MutationObserver(function(){armar()});base.forEach(function(a){ob.observe(a,{subtree:true,childList:true,characterData:true})});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){armar();requestAnimationFrame(paso)});
 })()</script>
 <style>
 /* letra del banner de secciones */
@@ -356,4 +351,4 @@ if(getComputedStyle(h).position==="static")h.style.position="relative";
 var d=document.createElement("span");d.className="destello";d.setAttribute("aria-hidden","true");l.appendChild(d);
 function medir(){h.style.setProperty("--insignia",l.offsetLeft+l.offsetWidth+12+"px")}
 medir();addEventListener("load",medir);addEventListener("resize",medir)})()</script>
-</body></html>
+<style>html body header nav.cinta{position:relative;-webkit-mask-image:none!important;mask-image:none!important}</style></body></html>
