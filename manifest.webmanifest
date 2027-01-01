@@ -1,0 +1,23 @@
+{
+ "name": "Fuerza Aérea Argentina Virtual",
+ "short_name": "FAAV",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0c2344",
+ "theme_color": "#0c2344",
+ "icons": [
+  {
+   "src": "img/430a02a1.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/430a02a1.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
