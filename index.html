@@ -14,7 +14,7 @@
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p><div class="idiomas"><button type="button" data-lang="es">Ingresar</button><button type="button" data-lang="en">Enter</button></div></div>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
-<header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#pilotos">Pilotos</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav></header>
+<header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#pilotos">Pilotos</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav><span class="reflejo-menu" aria-hidden="true"></span></header>
 <div class="top"><img src="img/cac11a5d.png" alt="FAAV · Fuerza Aérea Argentina Virtual"></div>
 <a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
 <h2 class="saludo">Bienvenidos</h2>
@@ -367,14 +367,9 @@ f()})})()</script><style>html body #pilotos .t tr:last-child td{border-bottom:0}
 @media (max-width:699px) and (pointer:coarse),(max-height:500px) and (pointer:coarse){
 html body #pilotos .roster{flex-wrap:nowrap;justify-content:flex-start;gap:10px}
 html body #pilotos .roster h3{flex:none;white-space:nowrap;font-size:clamp(1rem,5vw,1.5rem)}
-html body #pilotos .roster img{flex:0 1 auto;min-width:0;width:auto;height:34px;max-width:100%;object-fit:contain;object-position:left}}</style><style>/* reflejo periódico en el banner azul */
-html body a.banner-vivo{position:relative;overflow:hidden}
-html body a.banner-vivo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#74acdf66 38%,#ffffffb3 50%,#74acdf66 62%,transparent 80%);transform:translateX(-110%);animation:reflejo 5s ease-in-out infinite}
-@keyframes reflejo{0%{transform:translateX(-110%)}28%,100%{transform:translateX(320%)}}
-@media (prefers-reduced-motion:reduce){html body a.banner-vivo::after{display:none}}</style><style>/* reflejo azul en el banner celeste de secciones */
-html.claro body header{background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%)!important}</style><style>/* PC: menú más chico, junto al logo; el resto en azul oscuro */
+html body #pilotos .roster img{flex:0 1 auto;min-width:0;width:auto;height:34px;max-width:100%;object-fit:contain;object-position:left}}</style><style>/* reflejo azul en el banner celeste de secciones */</style><style>/* PC: menú más chico, junto al logo; el resto en azul oscuro */
 @media (min-width:700px) and (min-height:501px),(min-width:700px) and (pointer:fine){
-html.claro body header{min-height:67px;background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%),linear-gradient(90deg,transparent var(--fin,100%),#0c2344 calc(var(--fin,100%) + 220px))!important;background-size:260% 100%,100% 100%!important}
+html.claro body header{min-height:67px;background-image:linear-gradient(90deg,transparent var(--fin,100%),#0c2344 calc(var(--fin,100%) + 220px))!important;background-size:100% 100%!important}
 html body header nav.cinta a{font-size:1.35rem;padding:6px 13px}
 html body header nav.cinta.quieta{justify-content:flex-start!important}}</style>
 <script>(function(){var h=document.querySelector("header");if(!h)return;
@@ -383,4 +378,9 @@ if(!a||!n.classList.contains("quieta")){h.style.removeProperty("--fin");return}
 h.style.setProperty("--fin",(a[a.length-1].getBoundingClientRect().right-h.getBoundingClientRect().left)*h.offsetWidth/h.getBoundingClientRect().width+24+"px")}
 addEventListener("load",f);addEventListener("resize",f);addEventListener("hashchange",function(){setTimeout(f,500)});
 if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,50)});
-if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(a){o.observe(a)})}})()</script></body></html>
+if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(a){o.observe(a)})}})()</script><style>/* reflejo azul que recorre el banner de secciones */
+.reflejo-menu{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.reflejo-menu::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(105deg,transparent 10%,#3d8bd499 35%,#1f5fa8d9 50%,#3d8bd499 65%,transparent 90%);transform:translateX(-110%);animation:reflejo-menu 5s ease-in-out infinite}
+@keyframes reflejo-menu{0%{transform:translateX(-110%)}45%,100%{transform:translateX(345%)}}
+html body header nav.cinta{z-index:1}
+@media (prefers-reduced-motion:reduce){.reflejo-menu{display:none}}</style></body></html>
