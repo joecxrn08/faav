@@ -17,7 +17,8 @@ html body header>a.lg>*:not(.destello),html body header>a.lg::before,html body h
 html body header>a.lg>.destello{border-radius:50%}</style>
 <style>/* celular: logo de PC al final del azul */
 @media(max-width:699px),(max-height:500px) and (pointer:coarse){
-html body header>img.logo-menu{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);height:46px;width:auto;z-index:1;pointer-events:none;opacity:var(--logo,0)}}</style>
+html body header>img.logo-menu{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);height:46px;width:auto;z-index:1;pointer-events:none;opacity:1}
+html body header nav.cinta{margin-right:100px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)!important}}</style>
 <style>/* borde del recuadro: bandera argentina con sombra */
 html body header::before{border-right:5px solid transparent!important;background:linear-gradient(#0c2344,#0c2344) padding-box,linear-gradient(180deg,#74acdf 0 33.3%,#fff 33.3% 66.6%,#74acdf 66.6%) border-box!important;box-shadow:5px 0 10px #00000073!important}</style>
 </head>
@@ -412,7 +413,7 @@ if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,100)})})()</
 html body main>section::after{height:106px!important;margin-top:28px!important;border-radius:0!important;background:linear-gradient(#74acdf 33.33%,#fff 33.33% 66.66%,#74acdf 66.66%) top/100% 6px no-repeat,url(img/logo-faav-seccion.png) bottom/auto 72px no-repeat!important}</style></body></html><style>html body .cambio{display:flex;width:auto;height:auto;padding:3px;gap:2px;border-radius:24px}.cambio button{width:38px;height:36px;border:0;border-radius:18px;background:none;color:#fff;font:700 .8rem system-ui,sans-serif;cursor:pointer}.cambio button[aria-pressed=true]{background:#74acdf;color:#0c2344}</style>
 <style>/* celular: final en azul difuminado, como en PC */
 @media(max-width:699px),(max-height:500px) and (pointer:coarse){
-html.claro body header{background-image:linear-gradient(90deg,transparent var(--azul,100%),#0c234466 calc(var(--azul,100%) + 60px),#0c2344cc calc(var(--azul,100%) + 120px),#0c2344 calc(var(--azul,100%) + 180px))!important;background-size:100% 100%!important;animation:none!important}}
+html.claro body header{background-image:linear-gradient(90deg,transparent var(--azul,100%),#0c234466 calc(var(--azul,100%) + 30px),#0c2344cc calc(var(--azul,100%) + 55px),#0c2344 calc(var(--azul,100%) + 75px))!important;background-size:100% 100%!important;animation:none!important}}
 /* destello del mismo azul, se funde con el final */
 html body .reflejo-menu::after{width:45%;background:linear-gradient(105deg,transparent 5%,#0c234433 25%,#0c2344aa 42%,#0c2344cc 50%,#0c2344aa 58%,#0c234433 75%,transparent 95%);animation-timing-function:ease-in}
 @keyframes reflejo-menu{0%{transform:translateX(-110%)}60%,100%{transform:translateX(225%)}}
@@ -420,9 +421,8 @@ html body .reflejo-menu::after{width:45%;background:linear-gradient(105deg,trans
 <script>/* celular: el azul sigue al final del carrusel */
 (function(){var h=document.querySelector("header");if(!h)return;
 function f(){var a=h.querySelectorAll("nav a");if(!a.length)return;var r=h.getBoundingClientRect();
-h.style.setProperty("--azul",(a[a.length-1].getBoundingClientRect().right-r.left)*h.offsetWidth/r.width+12+"px");
-var l=h.querySelector(".logo-menu");if(l){var g=(r.right-a[a.length-1].getBoundingClientRect().right)*h.offsetWidth/r.width;
-h.style.setProperty("--logo",Math.max(0,Math.min(1,(g-l.offsetWidth-12)/60)))}}
+var fin=(a[a.length-1].getBoundingClientRect().right-r.left)*h.offsetWidth/r.width+12;
+h.style.setProperty("--azul",Math.min(fin,h.offsetWidth-130)+"px")}
 h.addEventListener("scroll",f,true);["load","resize"].forEach(function(e){addEventListener(e,f)});
 addEventListener("hashchange",function(){setTimeout(f,600)});
 if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(x){o.observe(x)})}f()})()</script>
