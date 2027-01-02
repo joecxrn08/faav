@@ -392,4 +392,5 @@ html body header>.logo-menu.sin-lugar{visibility:hidden}}</style>
 function f(){var n=h.querySelector("nav.cinta"),a=n&&n.querySelectorAll("a");if(!a||!a.length)return;
 l.classList.toggle("sin-lugar",!n.classList.contains("quieta")||a[a.length-1].getBoundingClientRect().right+40>l.getBoundingClientRect().left)}
 l.addEventListener("load",f);addEventListener("load",f);addEventListener("resize",f);addEventListener("hashchange",function(){setTimeout(f,600)});
-if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,100)})})()</script></body></html>
+if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,100)})})()</script><style>/* logo al final de cada sección */
+html body main>section::after{height:106px!important;margin-top:28px!important;border-radius:0!important;background:linear-gradient(#74acdf 33.33%,#fff 33.33% 66.66%,#74acdf 66.66%) top/100% 6px no-repeat,url(img/logo-faav-seccion.png) bottom/auto 72px no-repeat!important}</style></body></html>
