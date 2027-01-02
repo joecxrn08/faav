@@ -1,6 +1,6 @@
-{
+﻿{
  "name": "Fuerza Aérea Argentina Virtual",
- "short_name": "FAAV",
+ "short_name": "FAAv",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
