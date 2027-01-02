@@ -417,3 +417,7 @@ if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a"
 <style>/* destello blanco por todo el banner, incluido el logo */
 html body header .reflejo-menu{z-index:5;pointer-events:none}
 html body header .reflejo-menu::after{width:45%;background:linear-gradient(105deg,transparent 10%,#fff3 30%,#fffb 50%,#fff3 70%,transparent 90%)}</style>
+<style>/* el brillo sale de atrás del recuadro del logo */
+html body header .reflejo-menu{z-index:0;left:calc(var(--insignia,80px) - 24px)}
+html body header .reflejo-menu::after{animation:brillo-logo 4s ease-in infinite}
+@keyframes brillo-logo{0%{transform:translateX(-85%)}65%,100%{transform:translateX(230%)}}</style>
