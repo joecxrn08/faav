@@ -14,7 +14,7 @@
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p><div class="idiomas"><button type="button" data-lang="es">Ingresar</button><button type="button" data-lang="en">Enter</button></div></div>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
-<header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#pilotos">Pilotos</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav><span class="reflejo-menu" aria-hidden="true"></span></header>
+<header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#pilotos">Pilotos</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav><span class="reflejo-menu" aria-hidden="true"></span><img class="logo-menu" src="img/cac11a5d.png" alt=""></header>
 <div class="top"><img src="img/cac11a5d.png" alt="FAAV · Fuerza Aérea Argentina Virtual"></div>
 <a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
 <h2 class="saludo">Bienvenidos</h2>
@@ -383,4 +383,13 @@ if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a"
 .reflejo-menu::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(105deg,transparent 10%,#3d8bd499 35%,#1f5fa8d9 50%,#3d8bd499 65%,transparent 90%);transform:translateX(-110%);animation:reflejo-menu 5s ease-in-out infinite}
 @keyframes reflejo-menu{0%{transform:translateX(-110%)}45%,100%{transform:translateX(345%)}}
 html body header nav.cinta{z-index:1}
-@media (prefers-reduced-motion:reduce){.reflejo-menu{display:none}}</style></body></html>
+@media (prefers-reduced-motion:reduce){.reflejo-menu{display:none}}</style><style>/* PC: logo al final del banner de secciones */
+.logo-menu{display:none}
+@media (min-width:700px) and (min-height:501px),(min-width:700px) and (pointer:fine){
+html body header>.logo-menu{display:block;position:absolute;right:16px;top:50%;transform:translateY(-50%);height:60px;width:auto;z-index:1;pointer-events:none}
+html body header>.logo-menu.sin-lugar{visibility:hidden}}</style>
+<script>(function(){var h=document.querySelector("header"),l=h&&h.querySelector(".logo-menu");if(!l)return;
+function f(){var n=h.querySelector("nav.cinta"),a=n&&n.querySelectorAll("a");if(!a||!a.length)return;
+l.classList.toggle("sin-lugar",!n.classList.contains("quieta")||a[a.length-1].getBoundingClientRect().right+40>l.getBoundingClientRect().left)}
+l.addEventListener("load",f);addEventListener("load",f);addEventListener("resize",f);addEventListener("hashchange",function(){setTimeout(f,600)});
+if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,100)})})()</script></body></html>
