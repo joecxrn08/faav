@@ -433,3 +433,38 @@ html body header .reflejo-menu::after{width:45%;background:linear-gradient(105de
 html body header .reflejo-menu{z-index:0;left:calc(var(--insignia,80px) - 24px)}
 html body header .reflejo-menu::after{animation:brillo-logo 4s ease-in infinite}
 @keyframes brillo-logo{0%{transform:translateX(-85%)}65%,100%{transform:translateX(230%)}}</style>
+<script>/* celular: la ultima opcion puede llegar hasta el recuadro del logo */
+(function(){var n=document.querySelector("header nav"),e=n&&n.querySelector(".set");if(!e)return;
+var x=document.createElement("i");x.setAttribute("aria-hidden","true");x.style.cssText="display:inline-block;flex:none;height:1px";e.appendChild(x);
+function f(){var a=n.querySelectorAll("a"),u=a[a.length-1],m=matchMedia("(max-width:699px),(max-height:500px) and (pointer:coarse)").matches;
+if(!m||!u){x.style.width="0";return}
+x.style.width="1000px";var sobra=n.scrollWidth-n.clientWidth-(u.offsetLeft-a[0].offsetLeft);
+x.style.width=Math.max(0,1000-sobra)+"px"}
+["load","resize","hashchange"].forEach(function(v){addEventListener(v,f)});
+if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(n);n.querySelectorAll("a").forEach(function(l){o.observe(l)})}f()})()</script>
+
+<style>/* un solo logo a la vez: el grande o el de arriba a la derecha */
+html body .top img,html body .hero::before{transition:opacity .5s ease,scale .5s ease,translate .5s ease}
+html body header>img.logo-menu{transition:opacity .45s ease,scale .45s cubic-bezier(.3,1.6,.5,1),translate .45s ease}
+html body:not(.logo-grande) .top img,html body:not(.logo-grande) .hero::before{opacity:0;scale:.6;translate:0 -24px}
+html body.logo-grande header>img.logo-menu{opacity:0;scale:.3;translate:0 14px}
+@media(prefers-reduced-motion:reduce){html body .top img,html body .hero::before,html body header>img.logo-menu{transition:none}}</style>
+<script>(function(){var h=document.querySelector("header");if(!h)return;var espera=0;
+function visible(){var borde=Math.max(0,h.getBoundingClientRect().bottom),ver=false;
+var top=document.querySelector(".top");
+if(top){var r=top.getBoundingClientRect();if(r.height&&r.bottom-borde>r.height*.5&&r.top<innerHeight)ver=true}
+var heroe=document.querySelector(".hero"),lema=heroe&&heroe.querySelector(".lema");
+if(lema&&heroe.getBoundingClientRect().height&&getComputedStyle(heroe,"::before").content!=="none"){
+var alto=parseFloat(getComputedStyle(heroe,"::before").height)||0;
+if(alto&&lema.getBoundingClientRect().top-borde>alto*.5&&lema.getBoundingClientRect().top-alto*.5<innerHeight)ver=true}
+return ver}
+function f(){espera=0;document.body.classList.toggle("logo-grande",visible())}
+function pedir(){if(!espera)espera=requestAnimationFrame(f)}
+document.addEventListener("scroll",pedir,{capture:true,passive:true});
+["load","resize","hashchange"].forEach(function(e){addEventListener(e,pedir)});
+addEventListener("hashchange",function(){setTimeout(pedir,600)});f()})()</script>
+
+<style>/* PC: el logo de arriba a la derecha siempre visible */
+@media (min-width:700px) and (min-height:501px),(min-width:700px) and (pointer:fine){
+html body header>img.logo-menu,html body.logo-grande header>img.logo-menu,html body header>img.logo-menu.sin-lugar{visibility:visible;opacity:1;scale:1;translate:0 0;max-width:90px;object-fit:contain}
+html body header nav.cinta{margin-right:110px}}</style>
