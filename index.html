@@ -15,6 +15,9 @@ html body header::before{background:#0c2344!important}
 html body header>a.lg{width:50px!important;height:50px!important;min-width:50px;border-radius:50%;background:url(img/icono-faav-512.png) center/143% no-repeat!important}
 html body header>a.lg>*:not(.destello),html body header>a.lg::before,html body header>a.lg::after{display:none!important}
 html body header>a.lg>.destello{border-radius:50%}</style>
+<style>/* celular: logo de PC al final del azul */
+@media(max-width:699px),(max-height:500px) and (pointer:coarse){
+html body header>img.logo-menu{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);height:46px;width:auto;z-index:1;pointer-events:none;opacity:var(--logo,0)}}</style>
 </head>
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p></div>
@@ -415,7 +418,9 @@ html body .reflejo-menu::after{width:45%;background:linear-gradient(105deg,trans
 <script>/* celular: el azul sigue al final del carrusel */
 (function(){var h=document.querySelector("header");if(!h)return;
 function f(){var a=h.querySelectorAll("nav a");if(!a.length)return;var r=h.getBoundingClientRect();
-h.style.setProperty("--azul",(a[a.length-1].getBoundingClientRect().right-r.left)*h.offsetWidth/r.width+12+"px")}
+h.style.setProperty("--azul",(a[a.length-1].getBoundingClientRect().right-r.left)*h.offsetWidth/r.width+12+"px");
+var l=h.querySelector(".logo-menu");if(l){var g=(r.right-a[a.length-1].getBoundingClientRect().right)*h.offsetWidth/r.width;
+h.style.setProperty("--logo",Math.max(0,Math.min(1,(g-l.offsetWidth-12)/60)))}}
 h.addEventListener("scroll",f,true);["load","resize"].forEach(function(e){addEventListener(e,f)});
 addEventListener("hashchange",function(){setTimeout(f,600)});
 if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(x){o.observe(x)})}f()})()</script>
