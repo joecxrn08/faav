@@ -372,4 +372,15 @@ html body a.banner-vivo{position:relative;overflow:hidden}
 html body a.banner-vivo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#74acdf66 38%,#ffffffb3 50%,#74acdf66 62%,transparent 80%);transform:translateX(-110%);animation:reflejo 5s ease-in-out infinite}
 @keyframes reflejo{0%{transform:translateX(-110%)}28%,100%{transform:translateX(320%)}}
 @media (prefers-reduced-motion:reduce){html body a.banner-vivo::after{display:none}}</style><style>/* reflejo azul en el banner celeste de secciones */
-html body header{background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%)!important}</style></body></html>
+html.claro body header{background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%)!important}</style><style>/* PC: menú más chico, junto al logo; el resto en azul oscuro */
+@media (min-width:700px) and (min-height:501px),(min-width:700px) and (pointer:fine){
+html.claro body header{min-height:67px;background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%),linear-gradient(90deg,transparent var(--fin,100%),#0c2344 calc(var(--fin,100%) + 220px))!important;background-size:260% 100%,100% 100%!important}
+html body header nav.cinta a{font-size:1.35rem;padding:6px 13px}
+html body header nav.cinta.quieta{justify-content:flex-start!important}}</style>
+<script>(function(){var h=document.querySelector("header");if(!h)return;
+function f(){var n=h.querySelector("nav.cinta"),a=n&&n.querySelectorAll("a");
+if(!a||!n.classList.contains("quieta")){h.style.removeProperty("--fin");return}
+h.style.setProperty("--fin",(a[a.length-1].getBoundingClientRect().right-h.getBoundingClientRect().left)*h.offsetWidth/h.getBoundingClientRect().width+24+"px")}
+addEventListener("load",f);addEventListener("resize",f);addEventListener("hashchange",function(){setTimeout(f,500)});
+if(document.fonts)document.fonts.ready.then(function(){setTimeout(f,50)});
+if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(a){o.observe(a)})}})()</script></body></html>
