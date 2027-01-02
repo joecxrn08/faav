@@ -21,14 +21,22 @@ html body header>img.logo-menu{display:block;position:absolute;right:12px;top:50
 html body header nav.cinta{margin-right:100px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)!important}}</style>
 <style>/* borde del recuadro: bandera argentina con sombra */
 html body header::before{border-right:5px solid transparent!important;background:linear-gradient(#0c2344,#0c2344) padding-box,linear-gradient(180deg,#74acdf 0 33.3%,#fff 33.3% 66.6%,#74acdf 66.6%) border-box!important;box-shadow:5px 0 10px #00000073!important}</style>
+<style>/* Bienvenidos dentro del banner de nubes */
+html body div.top{display:flex;flex-direction:column;align-items:center;justify-content:center;height:auto}
+html body div.top h2.saludo{font-family:"Saira Condensed",sans-serif!important;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(2.2rem,10vw,4rem)!important;line-height:1;color:#fff!important;margin:10px 0 14px;text-shadow:0 2px 0 #0c2344,0 4px 14px #000a}
+html body div.top h2.saludo::after{display:block!important;content:"";position:static;width:100%;height:5px;margin:6px auto 0;border:0;transform:skewX(-20deg);background:linear-gradient(90deg,#74acdf 0 33.3%,#fff 33.3% 66.6%,#74acdf 66.6%);box-shadow:0 2px 8px #0008}
+body:has(#inicio[hidden]) div.top h2.saludo{display:none}</style>
+<style>/* banner solo con Bienvenidos */
+html body div.top{min-height:150px}
+html body div.top h2.saludo{font-size:clamp(3rem,14vw,6rem)!important}
+body:has(#inicio[hidden]) div.top{display:none}</style>
 </head>
 <body><div id="intro" role="dialog" aria-label="Presentación FAAV"><div class="mk"><img class="escudo" alt="" src="img/ba7e388b.png"><img class="hal" src="img/649007d5.png" alt=""><img class="let" src="img/52a12d96.png" alt="FAAV · Fuerza Aérea Argentina Virtual"><span class="brillo" aria-hidden="true"></span></div>
 <p>“Un grupo que crea y fortalece lazos de amistad”</p></div>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
 <header><a class="lg" href="#inicio" aria-label="FAAV, ir al inicio"></a><nav><div class="run"><div class="set"><a href="#inicio">Inicio</a><a href="#institucion">Institución</a><a href="#pilotos">Pilotos</a><a href="#staff">Staff</a><a href="#ingreso">Ingreso</a><a href="#reglamento">Reglamento</a><a href="#vinculos">Vínculos</a></div></div></nav><span class="reflejo-menu" aria-hidden="true"></span><img class="logo-menu" src="img/cac11a5d.png" alt=""></header>
-<div class="top"><img src="img/cac11a5d.png" alt="FAAV · Fuerza Aérea Argentina Virtual"></div>
+<div class="top"><h2 class="saludo">Bienvenidos</h2></div>
 <a class="banner-vivo" href="#pilotos"><span></span>Mapa de operaciones en vivo</a>
-<h2 class="saludo">Bienvenidos</h2>
 <main><section id="inicio">
 <div class="quienes"><h2>¿Quiénes somos?</h2><p>Somos un grupo dedicado a la simulación aérea virtual, basado en el simulador de vuelo de Microsoft© Flight Simulator© y Lockheed Martin's Prepar3D®, y con especial interés en las aeronaves de combate de Argentina, que a lo largo de la historia han formado a nuestros pilotos y servido a la Nación. Dejamos en claro que es un sitio de entretenimiento que recrea, con respeto y admiración, la mayor parte de las actividades que lleva a cabo la Fuerza Aérea de Argentina; pero que al ser un lugar de esparcimiento no pretende establecer obligaciones a sus integrantes más allá del entretenimiento. Estas actividades se llevan a cabo en un ambiente de respeto y camaradería, en el cual la amistad y el compañerismo prima sobre la jerarquía.</p></div>
 <div class="linea-bandera" aria-hidden="true"></div>
