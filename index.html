@@ -481,3 +481,12 @@ html body main>section p:not(.lema),html body main>section li{font-size:18.5px!i
 <script>(function(){var l=document.querySelector("header>.logo-menu");if(!l)return;
 function f(){if(l.offsetWidth)document.documentElement.style.setProperty("--esq",l.offsetWidth+28+"px")}
 l.addEventListener("load",f);addEventListener("load",f);addEventListener("resize",f);f()})()</script>
+
+<style>/* celular: logo de la esquina un poco más chico */
+@media(max-width:699px),(max-height:500px) and (pointer:coarse){
+html body header>img.logo-menu{height:38px;width:auto;right:8px}}</style>
+
+<style>/* celular: zona azul del logo un poco más ancha */
+@media(max-width:699px),(max-height:500px) and (pointer:coarse){
+html body header nav.cinta{margin-right:112px!important}
+html.claro body header{--az:min(var(--azul,100%),100% - 165px);background-image:linear-gradient(90deg,transparent var(--az),#0c234466 calc(var(--az) + 30px),#0c2344cc calc(var(--az) + 55px),#0c2344 calc(var(--az) + 75px))!important}}</style>
