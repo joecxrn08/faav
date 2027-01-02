@@ -414,3 +414,6 @@ h.style.setProperty("--azul",(a[a.length-1].getBoundingClientRect().right-r.left
 h.addEventListener("scroll",f,true);["load","resize"].forEach(function(e){addEventListener(e,f)});
 addEventListener("hashchange",function(){setTimeout(f,600)});
 if(window.ResizeObserver){var o=new ResizeObserver(f);h.querySelectorAll("nav a").forEach(function(x){o.observe(x)})}f()})()</script>
+<style>/* destello blanco por todo el banner, incluido el logo */
+html body header .reflejo-menu{z-index:5;pointer-events:none}
+html body header .reflejo-menu::after{width:45%;background:linear-gradient(105deg,transparent 10%,#fff3 30%,#fffb 50%,#fff3 70%,transparent 90%)}</style>
