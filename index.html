@@ -349,4 +349,27 @@ html body header::before{z-index:1;background:linear-gradient(105deg,transparent
 html body header>.sep{display:none}html body header>.lg{z-index:2}
 @keyframes cielo{from{background-position:100% 0}to{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){html body header,html body header::before{animation:none}}</style><style>html body header{padding-top:5px!important;padding-bottom:5px!important}html body header nav.cinta{padding-top:3px!important;padding-bottom:3px!important}html body header nav.cinta a{padding-top:7px;padding-bottom:7px}</style><style>/* separación entre el recuadro del logo y el menú */
-html body header nav.cinta{margin-left:14px!important}</style></body></html>
+html body header nav.cinta{margin-left:14px!important}</style><style>/* tablas de pilotos: esquinas redondeadas y fundido lateral */
+html body #pilotos .t{border-radius:14px;border:1px solid var(--l);background:var(--s);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;--fi:0px;--fd:0px}
+html body #pilotos .t table{width:100%;margin:0}
+html body #pilotos .t.con-fundido{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fi),#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fi),#000 calc(100% - var(--fd)),transparent)}
+/* fundido al final del menú de secciones */
+html body header nav.cinta:not(.quieta){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important}</style>
+<script>(function(){document.querySelectorAll("#pilotos .t").forEach(function(t){
+function f(){var max=t.scrollWidth-t.clientWidth,x=t.scrollLeft;
+t.classList.toggle("con-fundido",max>1);
+t.style.setProperty("--fi",Math.max(0,Math.min(40,x))+"px");
+t.style.setProperty("--fd",Math.max(0,Math.min(40,max-x))+"px")}
+t.addEventListener("scroll",f,{passive:true});addEventListener("resize",f);
+if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(t);if(t.firstElementChild)o.observe(t.firstElementChild)}
+f()})})()</script><style>html body #pilotos .t tr:last-child td{border-bottom:0}
+/* Android: logo de cada red al lado del título */
+@media (max-width:699px) and (pointer:coarse),(max-height:500px) and (pointer:coarse){
+html body #pilotos .roster{flex-wrap:nowrap;justify-content:flex-start;gap:10px}
+html body #pilotos .roster h3{flex:none;white-space:nowrap;font-size:clamp(1rem,5vw,1.5rem)}
+html body #pilotos .roster img{flex:0 1 auto;min-width:0;width:auto;height:34px;max-width:100%;object-fit:contain;object-position:left}}</style><style>/* reflejo periódico en el banner azul */
+html body a.banner-vivo{position:relative;overflow:hidden}
+html body a.banner-vivo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#74acdf66 38%,#ffffffb3 50%,#74acdf66 62%,transparent 80%);transform:translateX(-110%);animation:reflejo 5s ease-in-out infinite}
+@keyframes reflejo{0%{transform:translateX(-110%)}28%,100%{transform:translateX(320%)}}
+@media (prefers-reduced-motion:reduce){html body a.banner-vivo::after{display:none}}</style><style>/* reflejo azul en el banner celeste de secciones */
+html body header{background-image:linear-gradient(105deg,transparent 34%,#3d8bd480 43%,#1f5fa8a6 50%,#3d8bd480 57%,transparent 66%)!important}</style></body></html>
